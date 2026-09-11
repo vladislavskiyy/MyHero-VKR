@@ -14,13 +14,22 @@ class FailingStore extends MemoryAppStore {
 
 void main() {
   final now = DateTime(2026, 9, 11, 9);
-  HeroController controller([AppStore? store]) => HeroController(store: store ?? MemoryAppStore(), clock: () => now);
+  HeroController controller([AppStore? store]) =>
+      HeroController(store: store ?? MemoryAppStore(), clock: () => now);
 
   test('rapid additions are serialized and all survive reopening', () async {
     final store = MemoryAppStore();
     final c = controller(store);
-    await Future.wait([c.addQuickTasks('One'), c.addQuickTasks('Two'), c.addQuickTasks('Three')]);
-    final reopened = HeroController(store: store, initial: await store.read(), clock: () => now);
+    await Future.wait([
+      c.addQuickTasks('One'),
+      c.addQuickTasks('Two'),
+      c.addQuickTasks('Three'),
+    ]);
+    final reopened = HeroController(
+      store: store,
+      initial: await store.read(),
+      clock: () => now,
+    );
     expect(reopened.data.tasks.map((t) => t.title), ['One', 'Two', 'Three']);
     expect(reopened.data.tasks.map((t) => t.id).toSet().length, 3);
   });
@@ -48,20 +57,23 @@ void main() {
     expect(c.data.activeDays, {'2026-09-11'});
   });
 
-  test('habit reward is unique per local day and rolls over at midnight', () async {
-    var clock = now;
-    final c = HeroController(store: MemoryAppStore(), clock: () => clock);
-    await c.addHabit('Read', LifeArea.personal);
-    final id = c.data.habits.single.id;
-    await c.completeHabit(id, true);
-    await c.completeHabit(id, true);
-    expect(c.data.totalXp, 10);
-    clock = DateTime(2026, 9, 12, 0, 1);
-    await c.completeHabit(id, true);
-    expect(c.data.totalXp, 20);
-    await c.completeHabit(id, false);
-    expect(c.data.totalXp, 10);
-  });
+  test(
+    'habit reward is unique per local day and rolls over at midnight',
+    () async {
+      var clock = now;
+      final c = HeroController(store: MemoryAppStore(), clock: () => clock);
+      await c.addHabit('Read', LifeArea.personal);
+      final id = c.data.habits.single.id;
+      await c.completeHabit(id, true);
+      await c.completeHabit(id, true);
+      expect(c.data.totalXp, 10);
+      clock = DateTime(2026, 9, 12, 0, 1);
+      await c.completeHabit(id, true);
+      expect(c.data.totalXp, 20);
+      await c.completeHabit(id, false);
+      expect(c.data.totalXp, 10);
+    },
+  );
 
   test('failed writes retain committed UI state and queue recovers', () async {
     final store = FailingStore();
@@ -84,33 +96,61 @@ void main() {
     expect(c.data.tasks.single.minutes, 90);
   });
 
-  test('adding a meeting invalidates pending plan but preserves completed work', () async {
-    final c = controller();
-    await c.addQuickTasks('One\nTwo');
-    await c.buildPlan(date: now, start: 540, end: 1260, budget: 120);
-    final first = c.data.plans.single.slots.first.taskId;
-    await c.completeTask(first, true);
-    await c.addBlock(BusyBlock(id: '1', date: '2026-09-11', title: 'Meeting', start: 600, end: 660));
-    expect(c.data.plans.single.slots.single.taskId, first);
-    expect(c.data.tasks.length, 2);
-    expect(c.data.totalXp, 30);
-  });
+  test(
+    'adding a meeting invalidates pending plan but preserves completed work',
+    () async {
+      final c = controller();
+      await c.addQuickTasks('One\nTwo');
+      await c.buildPlan(date: now, start: 540, end: 1260, budget: 120);
+      final first = c.data.plans.single.slots.first.taskId;
+      await c.completeTask(first, true);
+      await c.addBlock(
+        BusyBlock(
+          id: '1',
+          date: '2026-09-11',
+          title: 'Meeting',
+          start: 600,
+          end: 660,
+        ),
+      );
+      expect(c.data.plans.single.slots.single.taskId, first);
+      expect(c.data.tasks.length, 2);
+      expect(c.data.totalXp, 30);
+    },
+  );
 
-  test('profile round trip retains checklist, deadline, XP and archive', () async {
-    final c = controller();
-    await c.onboard(name: 'Владислав', budget: 120, gamification: false, examples: true);
-    await c.completeStep(c.data.tasks.first.id, 0, true);
-    await c.archiveTask(c.data.tasks.last.id);
-    final restored = AppData.decode(c.data.encode());
-    expect(restored.toJson(), c.data.toJson());
-    expect(restored.tasks.first.steps.first.done, isTrue);
-    expect(restored.gamification, isFalse);
-    expect(() => AppData.decode('{"schemaVersion":999}'), throwsFormatException);
-  });
+  test(
+    'profile round trip retains checklist, deadline, XP and archive',
+    () async {
+      final c = controller();
+      await c.onboard(
+        name: 'Владислав',
+        budget: 120,
+        gamification: false,
+        examples: true,
+      );
+      await c.completeStep(c.data.tasks.first.id, 0, true);
+      await c.archiveTask(c.data.tasks.last.id);
+      final restored = AppData.decode(c.data.encode());
+      expect(restored.toJson(), c.data.toJson());
+      expect(restored.tasks.first.steps.first.done, isTrue);
+      expect(restored.gamification, isFalse);
+      expect(
+        () => AppData.decode('{"schemaVersion":999}'),
+        throwsFormatException,
+      );
+    },
+  );
 
   test('streak handles yesterday, month boundaries and missed days', () {
-    expect(currentStreak({'2026-08-31', '2026-09-01'}, DateTime(2026, 9, 2)), 2);
-    expect(currentStreak({'2026-08-31', '2026-09-01'}, DateTime(2026, 9, 3)), 0);
+    expect(
+      currentStreak({'2026-08-31', '2026-09-01'}, DateTime(2026, 9, 2)),
+      2,
+    );
+    expect(
+      currentStreak({'2026-08-31', '2026-09-01'}, DateTime(2026, 9, 3)),
+      0,
+    );
     expect(currentStreak({}, now), 0);
   });
 }

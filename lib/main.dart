@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart' hide HeroController;
+
 import 'controller.dart';
 import 'data/store.dart';
 import 'ui/app.dart';
@@ -19,7 +20,10 @@ class _BootstrapState extends State<Bootstrap> {
   bool failed = false;
 
   @override
-  void initState() { super.initState(); _load(); }
+  void initState() {
+    super.initState();
+    _load();
+  }
 
   Future<void> _load() async {
     setState(() => failed = false);
@@ -34,23 +38,45 @@ class _BootstrapState extends State<Bootstrap> {
   }
 
   @override
-  void dispose() { controller?.dispose(); super.dispose(); }
+  void dispose() {
+    controller?.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     if (controller != null) return MyHeroApp(controller: controller!);
-    return MaterialApp(home: Scaffold(body: Center(child: Padding(
-      padding: const EdgeInsets.all(32),
-      child: failed ? Column(mainAxisSize: MainAxisSize.min, children: [
-        const Icon(Icons.cloud_off_rounded, size: 48),
-        const SizedBox(height: 20),
-        const Text('Не удалось открыть сохранённые данные', textAlign: TextAlign.center),
-        const SizedBox(height: 12),
-        const Text('MyHero не будет их перезаписывать. Проверь доступ к хранилищу и повтори попытку.',
-          textAlign: TextAlign.center),
-        const SizedBox(height: 20),
-        FilledButton(onPressed: _load, child: const Text('Повторить')),
-      ]) : const CircularProgressIndicator(),
-    ))));
+    return MaterialApp(
+      home: Scaffold(
+        body: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(32),
+            child: failed
+                ? Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Icon(Icons.cloud_off_rounded, size: 48),
+                      const SizedBox(height: 20),
+                      const Text(
+                        'Не удалось открыть сохранённые данные',
+                        textAlign: TextAlign.center,
+                      ),
+                      const SizedBox(height: 12),
+                      const Text(
+                        'MyHero не будет их перезаписывать. Проверь доступ к хранилищу и повтори попытку.',
+                        textAlign: TextAlign.center,
+                      ),
+                      const SizedBox(height: 20),
+                      FilledButton(
+                        onPressed: _load,
+                        child: const Text('Повторить'),
+                      ),
+                    ],
+                  )
+                : const CircularProgressIndicator(),
+          ),
+        ),
+      ),
+    );
   }
 }

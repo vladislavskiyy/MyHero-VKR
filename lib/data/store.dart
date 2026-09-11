@@ -1,4 +1,5 @@
 import 'package:hive_flutter/hive_flutter.dart';
+
 import '../domain/models.dart';
 
 abstract class AppStore {
@@ -36,5 +37,6 @@ class MemoryAppStore implements AppStore {
   @override
   Future<AppData?> read() async => value;
   @override
-  Future<void> write(AppData data) async => value = AppData.decode(data.encode());
+  Future<void> write(AppData data) async =>
+      value = AppData.decode(data.encode());
 }
