@@ -211,7 +211,8 @@ class _TodayPage extends StatelessWidget {
           _Empty(
             icon: Icons.air_rounded,
             title: 'Пока ни одна задача не поместилась',
-            text: 'Проверь свободное время и длительность задач. Для лёгкого плана нужен шаг до 45 минут.',
+            text:
+                'Проверь свободное время и длительность задач. Для лёгкого плана нужен шаг до 45 минут.',
             action: OutlinedButton(
               onPressed: onInbox,
               child: const Text('Посмотреть задачи'),
@@ -221,7 +222,8 @@ class _TodayPage extends StatelessWidget {
           const _Empty(
             icon: Icons.celebration_outlined,
             title: 'План выполнен',
-            text: 'Заметь, что получилось сегодня. Отдых тоже заслуживает места в дне.',
+            text:
+                'Заметь, что получилось сегодня. Отдых тоже заслуживает места в дне.',
           ),
         for (var i = 0; i < math.min(3, pending.length); i++)
           _TaskTile(
@@ -572,8 +574,9 @@ class _CalendarPageState extends State<_CalendarPage> {
                             math.max(now.year + 10, selected.year + 1),
                           ),
                         );
-                        if (date != null && mounted)
+                        if (date != null && mounted) {
                           setState(() => selected = date);
+                        }
                       },
                       child: Text('${_dateLabel(selected)} ${selected.year}'),
                     ),
@@ -638,7 +641,8 @@ class _CalendarPageState extends State<_CalendarPage> {
           const _Empty(
             icon: Icons.calendar_month_outlined,
             title: 'Есть место для твоих планов',
-            text: 'Добавь занятое время, затем собери план. Задачи разместятся в свободных интервалах.',
+            text:
+                'Добавь занятое время, затем собери план. Задачи разместятся в свободных интервалах.',
           ),
         ...timeline.map((entry) => entry.widget),
         const SizedBox(height: 14),
@@ -770,7 +774,8 @@ class _HabitsPage extends StatelessWidget {
           const _Empty(
             icon: Icons.spa_outlined,
             title: 'Одна привычка — уже начало',
-            text: 'Выбери маленькое ежедневное действие: стакан воды, 5 страниц или короткая прогулка.',
+            text:
+                'Выбери маленькое ежедневное действие: стакан воды, 5 страниц или короткая прогулка.',
           ),
         for (final h in habits)
           Padding(

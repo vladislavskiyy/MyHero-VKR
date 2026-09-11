@@ -1,4 +1,7 @@
+import 'dart:io';
+import 'dart:typed_data';
 import 'package:flutter/material.dart' hide HeroController;
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:myhero/controller.dart';
 import 'package:myhero/data/store.dart';
@@ -6,6 +9,19 @@ import 'package:myhero/ui/app.dart';
 
 // Reproducible screenshots for visual review, separate from regression tests.
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  setUpAll(() async {
+    final root = Platform.environment['FLUTTER_ROOT']!;
+    final fonts = '$root/bin/cache/artifacts/material_fonts';
+    final regular = File('$fonts/Roboto-Regular.ttf');
+    final fallback = File('$root/engine/src/flutter/txt/third_party/fonts/Roboto-Regular.ttf');
+    final loader = FontLoader('Roboto');
+    loader.addFont((regular.existsSync() ? regular : fallback).readAsBytes().then(ByteData.sublistView));
+    await loader.load();
+    final icons = FontLoader('MaterialIcons');
+    icons.addFont(rootBundle.load('fonts/MaterialIcons-Regular.otf'));
+    await icons.load();
+  });
   for (final entry in {
     'desktop': const Size(1280, 1000),
     'mobile': const Size(390, 844),

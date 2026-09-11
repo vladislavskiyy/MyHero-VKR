@@ -49,7 +49,8 @@ class HeroController extends ChangeNotifier {
         error = null;
         result.complete(true);
       } catch (_) {
-        error = 'Не удалось сохранить изменения. Повтори действие. Предыдущие данные сохранены.';
+        error =
+            'Не удалось сохранить изменения. Повтори действие. Предыдущие данные сохранены.';
         result.complete(false);
       } finally {
         saving = false;
@@ -334,8 +335,9 @@ class HeroController extends ChangeNotifier {
   );
 
   Future<bool> addHabit(String title, LifeArea area) => _update((state) {
-    if (title.trim().isEmpty || title.trim().length > 100)
+    if (title.trim().isEmpty || title.trim().length > 100) {
       throw const FormatException();
+    }
     return state.copyWith(
       habits: [
         ...state.habits,

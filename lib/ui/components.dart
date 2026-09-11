@@ -449,11 +449,12 @@ class _TaskTile extends StatelessWidget {
                 }
                 if (value == 'archive') {
                   final ok = await controller.archiveTask(task.id);
-                  if (context.mounted && ok)
+                  if (context.mounted && ok) {
                     _toast(
                       context,
                       'Задача в архиве. Её можно вернуть в настройках.',
                     );
+                  }
                 }
               },
               itemBuilder: (_) => const [

@@ -53,8 +53,9 @@ class DayPlanner {
     final windows = <({int start, int end})>[];
     for (final block in occupied) {
       if (block.end <= cursor || block.start >= end) continue;
-      if (block.start > cursor)
+      if (block.start > cursor) {
         windows.add((start: cursor, end: math.min(block.start, end)));
+      }
       cursor = math.max(cursor, block.end);
     }
     if (cursor < end) windows.add((start: cursor, end: end));

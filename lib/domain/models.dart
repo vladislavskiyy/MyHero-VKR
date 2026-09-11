@@ -16,8 +16,9 @@ enum LifeArea {
 
   static LifeArea suggest(String title) {
     final text = title.toLowerCase();
-    if (RegExp(r'уч[её]б|лекци|экзамен|диплом|семинар|курсов|вкр')
-        .hasMatch(text)) {
+    if (RegExp(
+      r'уч[её]б|лекци|экзамен|диплом|семинар|курсов|вкр',
+    ).hasMatch(text)) {
       return study;
     }
     if (RegExp(r'работ|отч[её]т|клиент|созвон|релиз|резюме').hasMatch(text)) {
@@ -417,8 +418,9 @@ class AppData {
 /// A current streak allows today to remain unfinished until the day ends.
 int currentStreak(Set<String> days, DateTime now) {
   var cursor = dayOnly(now);
-  if (!days.contains(dayKey(cursor)))
+  if (!days.contains(dayKey(cursor))) {
     cursor = DateTime(cursor.year, cursor.month, cursor.day - 1);
+  }
   var count = 0;
   while (days.contains(dayKey(cursor))) {
     count++;

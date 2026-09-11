@@ -213,8 +213,9 @@ class _TaskEditorState extends State<_TaskEditor> {
                         math.max(now.year + 10, current.year + 1),
                       ),
                     );
-                    if (date != null && mounted)
+                    if (date != null && mounted) {
                       setState(() => dueDate = dayKey(date));
+                    }
                   },
                   icon: const Icon(Icons.event_outlined, size: 18),
                   label: Text(
@@ -270,54 +271,57 @@ class _TaskEditorState extends State<_TaskEditor> {
   );
 }
 
-Future<void> _taskDetails(BuildContext context, HeroController c, String id) =>
-    showDialog<void>(
-      context: context,
-      builder: (dialogContext) => AnimatedBuilder(
-        animation: c,
-        builder: (_, _) {
-          final task = c.data.taskById(id);
-          if (task == null) return const SizedBox.shrink();
-          return _DialogBody(
-            title: task.title,
+Future<void> _taskDetails(
+  BuildContext context,
+  HeroController c,
+  String id,
+) => showDialog<void>(
+  context: context,
+  builder: (dialogContext) => AnimatedBuilder(
+    animation: c,
+    builder: (_, _) {
+      final task = c.data.taskById(id);
+      if (task == null) return const SizedBox.shrink();
+      return _DialogBody(
+        title: task.title,
+        children: [
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
             children: [
-              Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                children: [
-                  _Tag(task.area.label, color: _areaColor(task.area)),
-                  _Tag(_duration(task.minutes), color: _muted),
-                  _Tag(task.priority.label),
-                ],
-              ),
-              const SizedBox(height: 22),
-              if (task.steps.isEmpty)
-                const Text(
-                  'Большую задачу легче начать с маленького шага. Добавь свой список в редакторе.',
-                  style: TextStyle(color: _muted),
-                ),
-              for (var i = 0; i < task.steps.length; i++)
-                CheckboxListTile(
-                  contentPadding: EdgeInsets.zero,
-                  controlAffinity: ListTileControlAffinity.leading,
-                  value: task.steps[i].done,
-                  onChanged: (v) => c.completeStep(task.id, i, v ?? false),
-                  title: Text(task.steps[i].title),
-                ),
-              const SizedBox(height: 24),
-              OutlinedButton.icon(
-                onPressed: () {
-                  Navigator.pop(dialogContext);
-                  _editTask(context, c, task: c.data.taskById(id));
-                },
-                icon: const Icon(Icons.edit_outlined, size: 18),
-                label: const Text('Редактировать и добавить шаги'),
-              ),
+              _Tag(task.area.label, color: _areaColor(task.area)),
+              _Tag(_duration(task.minutes), color: _muted),
+              _Tag(task.priority.label),
             ],
-          );
-        },
-      ),
-    );
+          ),
+          const SizedBox(height: 22),
+          if (task.steps.isEmpty)
+            const Text(
+              'Большую задачу легче начать с маленького шага. Добавь свой список в редакторе.',
+              style: TextStyle(color: _muted),
+            ),
+          for (var i = 0; i < task.steps.length; i++)
+            CheckboxListTile(
+              contentPadding: EdgeInsets.zero,
+              controlAffinity: ListTileControlAffinity.leading,
+              value: task.steps[i].done,
+              onChanged: (v) => c.completeStep(task.id, i, v ?? false),
+              title: Text(task.steps[i].title),
+            ),
+          const SizedBox(height: 24),
+          OutlinedButton.icon(
+            onPressed: () {
+              Navigator.pop(dialogContext);
+              _editTask(context, c, task: c.data.taskById(id));
+            },
+            icon: const Icon(Icons.edit_outlined, size: 18),
+            label: const Text('Редактировать и добавить шаги'),
+          ),
+        ],
+      );
+    },
+  ),
+);
 
 Future<void> _planDialog(
   BuildContext context,
@@ -370,7 +374,7 @@ class _PlanEditorState extends State<_PlanEditor> {
         child: child!,
       ),
     );
-    if (time != null && mounted)
+    if (time != null && mounted) {
       setState(() {
         if (first) {
           start = time.hour * 60 + time.minute;
@@ -378,12 +382,14 @@ class _PlanEditorState extends State<_PlanEditor> {
           end = time.hour * 60 + time.minute;
         }
       });
+    }
   }
 
   Future<void> save() async {
     if (start >= end) {
       setState(
-        () => error = 'Окончание должно быть позже начала. Можно выбрать завтрашний день в календаре.',
+        () => error =
+            'Окончание должно быть позже начала. Можно выбрать завтрашний день в календаре.',
       );
       return;
     }
@@ -603,12 +609,13 @@ Future<void> _addBlock(
                         minute: value % 60,
                       ),
                       builder: (context, child) => MediaQuery(
-                        data: MediaQuery.of(context)
-                            .copyWith(alwaysUse24HourFormat: true),
+                        data: MediaQuery.of(
+                          context,
+                        ).copyWith(alwaysUse24HourFormat: true),
                         child: child!,
                       ),
                     );
-                    if (t != null && context.mounted)
+                    if (t != null && context.mounted) {
                       setLocal(() {
                         if (first) {
                           start = t.hour * 60 + t.minute;
@@ -616,6 +623,7 @@ Future<void> _addBlock(
                           end = t.hour * 60 + t.minute;
                         }
                       });
+                    }
                   },
                   child: Text(
                     '${first ? 'С' : 'До'} ${_time(first ? start : end)}',
@@ -724,21 +732,24 @@ Future<void> _settings(BuildContext context, HeroController c) async {
               try {
                 await Clipboard.setData(
                   ClipboardData(
-                    text: const JsonEncoder.withIndent('  ')
-                        .convert(c.data.toJson()),
+                    text: const JsonEncoder.withIndent(
+                      '  ',
+                    ).convert(c.data.toJson()),
                   ),
                 );
-                if (context.mounted)
+                if (context.mounted) {
                   _toast(
                     context,
                     'Данные скопированы. Сохрани их в текстовый файл.',
                   );
+                }
               } catch (_) {
-                if (context.mounted)
+                if (context.mounted) {
                   setLocal(
                     () => error =
                         'Браузер не разрешил копирование. Попробуй ещё раз.',
                   );
+                }
               }
             },
           ),
