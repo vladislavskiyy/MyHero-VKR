@@ -59,6 +59,8 @@ class _TodayPage extends StatelessWidget {
                       Text(
                         done.isNotEmpty && pending.isEmpty
                             ? 'На сегодня — получилось.'
+                            : plan != null && constraints.maxWidth < 500
+                            ? 'Твой день уже собран.'
                             : 'Большие дела\nначинаются с малого.',
                         style: Theme.of(context).textTheme.headlineMedium
                             ?.copyWith(
@@ -132,24 +134,23 @@ class _TodayPage extends StatelessWidget {
         const SizedBox(height: 18),
         LayoutBuilder(
           builder: (_, constraints) {
-            final width = constraints.maxWidth < 480
-                ? constraints.maxWidth
-                : (constraints.maxWidth - 24) / 3;
+            final compact = constraints.maxWidth < 480;
+            final width = (constraints.maxWidth - 24) / 3;
             return Wrap(
               spacing: 12,
               runSpacing: 12,
               children: [
                 _StatCard(
                   width: width,
-                  label: 'Задачи плана',
+                  label: compact ? 'Задачи' : 'Задачи плана',
                   value: '${done.length} / ${slots.length}',
                   icon: Icons.check_circle_outline_rounded,
                   color: _green,
                 ),
                 _StatCard(
                   width: width,
-                  label: 'Осталось времени на дела',
-                  value: _duration(minutes),
+                  label: compact ? 'На дела' : 'Осталось времени на дела',
+                  value: compact ? '$minutes мин' : _duration(minutes),
                   icon: Icons.schedule_rounded,
                   color: const Color(0xFF578AB5),
                 ),
@@ -157,6 +158,8 @@ class _TodayPage extends StatelessWidget {
                   width: width,
                   label: c.data.gamification
                       ? 'Твой опыт'
+                      : compact
+                      ? 'Дней побед'
                       : 'Дней с маленькими победами',
                   value: c.data.gamification
                       ? '${c.data.totalXp} XP'
@@ -283,7 +286,7 @@ class _StatCard extends StatelessWidget {
   Widget build(BuildContext context) => SizedBox(
     width: width,
     child: _Panel(
-      padding: 18,
+      padding: width < 150 ? 12 : 18,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -291,8 +294,8 @@ class _StatCard extends StatelessWidget {
           const SizedBox(height: 12),
           Text(
             value,
-            style: const TextStyle(
-              fontSize: 24,
+            style: TextStyle(
+              fontSize: width < 150 ? 18 : 24,
               fontWeight: FontWeight.w800,
               letterSpacing: -.5,
             ),

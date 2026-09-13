@@ -16,13 +16,14 @@ void main() {
     final fallback = File(
       '$root/engine/src/flutter/txt/third_party/fonts/Roboto-Regular.ttf',
     );
-    final loader = FontLoader('Roboto');
-    loader.addFont(
-      (regular.existsSync() ? regular : fallback).readAsBytes().then(
-        ByteData.sublistView,
-      ),
-    );
-    await loader.load();
+    final bytes = await (regular.existsSync() ? regular : fallback)
+        .readAsBytes();
+    // Replace the test-only fallback too, so explicitly styled buttons remain readable.
+    for (final family in ['Roboto', 'Ahem']) {
+      final loader = FontLoader(family);
+      loader.addFont(Future.value(ByteData.sublistView(bytes)));
+      await loader.load();
+    }
     final icons = FontLoader('MaterialIcons');
     icons.addFont(rootBundle.load('fonts/MaterialIcons-Regular.otf'));
     await icons.load();

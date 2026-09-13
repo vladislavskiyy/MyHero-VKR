@@ -46,31 +46,31 @@ class _Brand extends StatelessWidget {
     fit: BoxFit.scaleDown,
     alignment: Alignment.centerLeft,
     child: Row(
-    mainAxisSize: MainAxisSize.min,
-    children: [
-      Container(
-        width: small ? 30 : 36,
-        height: small ? 30 : 36,
-        decoration: BoxDecoration(
-          color: _purple,
-          borderRadius: BorderRadius.circular(11),
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Container(
+          width: small ? 30 : 36,
+          height: small ? 30 : 36,
+          decoration: BoxDecoration(
+            color: _purple,
+            borderRadius: BorderRadius.circular(11),
+          ),
+          child: Icon(
+            Icons.bolt_rounded,
+            color: Colors.white,
+            size: small ? 22 : 27,
+          ),
         ),
-        child: Icon(
-          Icons.bolt_rounded,
-          color: Colors.white,
-          size: small ? 22 : 27,
+        const SizedBox(width: 10),
+        Text(
+          'MyHero',
+          style: TextStyle(
+            fontSize: small ? 21 : 25,
+            fontWeight: FontWeight.w800,
+            letterSpacing: -0.8,
+          ),
         ),
-      ),
-      const SizedBox(width: 10),
-      Text(
-        'MyHero',
-        style: TextStyle(
-          fontSize: small ? 21 : 25,
-          fontWeight: FontWeight.w800,
-          letterSpacing: -0.8,
-        ),
-      ),
-    ],
+      ],
     ),
   );
 }
