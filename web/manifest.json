@@ -1,0 +1,11 @@
+{
+  "name": "MyHero",
+  "short_name": "MyHero",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#F7F7FB",
+  "theme_color": "#6654CF",
+  "description": "Твой день, твой ритм",
+  "lang": "ru",
+  "orientation": "any"
+}
