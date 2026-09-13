@@ -16,7 +16,7 @@ Flutter MVP для сценария **входящие → посильный п
 
 ## Запуск в VS Code на Windows
 
-Установи [Flutter SDK](https://docs.flutter.dev/install) и расширение Flutter для VS Code. CI использует Flutter 3.47.2; в проекте требуется Dart >=3.8 и Flutter >=3.32.
+Установи [Flutter SDK](https://docs.flutter.dev/install) и расширение Flutter для VS Code. Проект проверяется на Flutter 3.47.2; требуется Flutter >=3.47.2 и Dart >=3.11.
 
 ```powershell
 git clone https://github.com/vladislavskiyy/MyHero-VKR.git

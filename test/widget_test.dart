@@ -57,7 +57,7 @@ void main() {
     },
   );
 
-  testWidgets('all five pages fit a narrow phone and large text', (
+  testWidgets('all five pages fit a narrow phone', (
     tester,
   ) async {
     tester.view.physicalSize = const Size(390, 844);
