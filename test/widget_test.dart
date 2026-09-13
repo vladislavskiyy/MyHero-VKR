@@ -57,9 +57,7 @@ void main() {
     },
   );
 
-  testWidgets('all five pages fit a narrow phone', (
-    tester,
-  ) async {
+  testWidgets('all five pages fit a narrow phone', (tester) async {
     tester.view.physicalSize = const Size(390, 844);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);

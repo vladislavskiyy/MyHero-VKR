@@ -31,13 +31,7 @@ flutter run -d chrome --web-port 7357
 
 Репозиторий приватный: Git при клонировании может попросить войти в GitHub. Не вставляй токен в код или README.
 
-Если в твоём checkout пока нет платформенных папок, один раз создай их:
-
-```powershell
-flutter create --platforms=android,ios,web --org app.myhero --project-name myhero .
-```
-
-Команда дополняет платформенные файлы существующего Flutter-проекта. Для Android установи Android SDK, запусти эмулятор или подключи телефон с USB debugging и выполни `flutter run`. Сборка iOS требует macOS и Xcode; она не проверена этим Linux workflow.
+Платформенные папки Android, iOS и web уже включены в репозиторий. Для Android установи Android SDK, запусти эмулятор или подключи телефон с USB debugging и выполни `flutter run`. Сборка iOS требует macOS и Xcode; она не проверена этим Linux workflow.
 
 ## Проверка
 
@@ -46,9 +40,19 @@ dart format lib test tool
 flutter analyze
 flutter test --coverage
 flutter build web --release --no-web-resources-cdn
+flutter build apk --debug
 ```
 
-GitHub Actions запускает анализ, тесты и web-сборку. Готовый web bundle появляется в артефакте `myhero-web`. Снимки приложения — в `myhero-previews`. Это сборки для проверки, автоматической публикации нет.
+GitHub Actions запускает анализ, тесты, web-сборку и сборку Android APK. В [Actions](https://github.com/vladislavskiyy/MyHero-VKR/actions) открой успешный запуск **Flutter checks** для ветки `codex/myhero-mvp` и скачай нужный артефакт:
+
+| Артефакт | Содержимое |
+| --- | --- |
+| `myhero-android-debug` | `app-debug.apk` для установки на Android и проверки MVP |
+| `myhero-web` | Готовая web-сборка для HTTP-сервера |
+| `myhero-previews` | Снимки экранов телефона и компьютера |
+| `coverage` | Отчёт о покрытии тестами в формате LCOV |
+
+Артефакты приватного репозитория доступны после входа в GitHub. APK предназначен для тестирования; публикация в магазинах и production-подпись в эту версию не входят.
 
 Для локального просмотра web-сборки нужен HTTP-сервер, а не открытие `index.html` через `file://`:
 

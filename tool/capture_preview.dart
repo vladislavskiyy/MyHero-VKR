@@ -13,9 +13,15 @@ void main() {
     final root = Platform.environment['FLUTTER_ROOT']!;
     final fonts = '$root/bin/cache/artifacts/material_fonts';
     final regular = File('$fonts/Roboto-Regular.ttf');
-    final fallback = File('$root/engine/src/flutter/txt/third_party/fonts/Roboto-Regular.ttf');
+    final fallback = File(
+      '$root/engine/src/flutter/txt/third_party/fonts/Roboto-Regular.ttf',
+    );
     final loader = FontLoader('Roboto');
-    loader.addFont((regular.existsSync() ? regular : fallback).readAsBytes().then(ByteData.sublistView));
+    loader.addFont(
+      (regular.existsSync() ? regular : fallback).readAsBytes().then(
+        ByteData.sublistView,
+      ),
+    );
     await loader.load();
     final icons = FontLoader('MaterialIcons');
     icons.addFont(rootBundle.load('fonts/MaterialIcons-Regular.otf'));

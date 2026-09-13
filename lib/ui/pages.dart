@@ -1106,7 +1106,8 @@ class _ProgressPage extends StatelessWidget {
                   p.slots.any((s) {
                     final t = c.data.taskById(s.taskId);
                     return t?.completedAt != null &&
-                        dayKey(t!.completedAt!) == p.date;
+                        dayKey(t!.completedAt!) == p.date &&
+                        !t.completedAt!.isBefore(p.generatedAt);
                   }),
             ),
             icon: Icons.favorite_border_rounded,

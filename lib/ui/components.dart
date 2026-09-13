@@ -42,7 +42,10 @@ class _Brand extends StatelessWidget {
   const _Brand({this.small = false});
   final bool small;
   @override
-  Widget build(BuildContext context) => Row(
+  Widget build(BuildContext context) => FittedBox(
+    fit: BoxFit.scaleDown,
+    alignment: Alignment.centerLeft,
+    child: Row(
     mainAxisSize: MainAxisSize.min,
     children: [
       Container(
@@ -68,6 +71,7 @@ class _Brand extends StatelessWidget {
         ),
       ),
     ],
+    ),
   );
 }
 
@@ -125,14 +129,14 @@ class _Panel extends StatelessWidget {
   final Color color;
   final double padding;
   @override
-  Widget build(BuildContext context) => Container(
-    padding: EdgeInsets.all(padding),
-    decoration: BoxDecoration(
-      color: color,
+  Widget build(BuildContext context) => Material(
+    color: color,
+    shape: RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(22),
-      border: Border.all(color: _line),
+      side: const BorderSide(color: _line),
     ),
-    child: child,
+    clipBehavior: Clip.antiAlias,
+    child: Padding(padding: EdgeInsets.all(padding), child: child),
   );
 }
 
