@@ -1,0 +1,11 @@
+{
+  "DEMO_MODE": "false",
+  "FIREBASE_API_KEY": "public-firebase-web-api-key",
+  "FIREBASE_APP_ID": "1:sender-id:android:app-id",
+  "FIREBASE_MESSAGING_SENDER_ID": "sender-id",
+  "FIREBASE_PROJECT_ID": "your-firebase-project",
+  "FIREBASE_AUTH_DOMAIN": "your-firebase-project.firebaseapp.com",
+  "FIREBASE_STORAGE_BUCKET": "your-firebase-project.firebasestorage.app",
+  "USE_EMULATORS": "false",
+  "EMULATOR_HOST": "10.0.2.2"
+}

@@ -1,0 +1,10 @@
+{
+  "name": "myhero-functions", "private": true, "type": "module", "main": "src/index.js",
+  "engines": { "node": "22" },
+  "scripts": {
+    "test": "node --test test/*.test.js", "test:rules": "node --test --test-concurrency=1 test/rules.emulator.js test/storage.emulator.js",
+    "evaluate": "node scripts/evaluate.js", "pilot-report": "node scripts/pilot-report.js"
+  },
+  "dependencies": { "firebase-admin": "^13.0.0", "firebase-functions": "^6.0.0" },
+  "devDependencies": { "@firebase/rules-unit-testing": "^4.0.0", "firebase": "^11.0.0", "firebase-tools": "^14.0.0" }
+}

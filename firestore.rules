@@ -1,0 +1,54 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function owner(uid) { return request.auth != null && request.auth.uid == uid; }
+    match /users/{uid} {
+      allow read: if owner(uid);
+      allow create: if owner(uid) && request.resource.data.keys().hasOnly(['registeredAt']) && request.resource.data.registeredAt == request.time;
+      allow update, delete: if false;
+      match /tasks/{id} {
+        allow read: if owner(uid);
+        allow create, update: if owner(uid) && request.resource.data.id == id
+          && request.resource.data.title is string && request.resource.data.title.size() > 0 && request.resource.data.title.size() <= 200
+          && request.resource.data.priority is int && request.resource.data.priority >= 0 && request.resource.data.priority <= 2
+          && (request.resource.data.minutes == null || (request.resource.data.minutes is int && request.resource.data.minutes >= 5 && request.resource.data.minutes <= 1440));
+        allow delete: if false;
+      }
+      match /plans/{date} {
+        allow read: if owner(uid);
+        allow create: if owner(uid) && request.resource.data.date == date && request.resource.data.blocks is list && request.resource.data.originalTaskIds is list;
+        allow update: if owner(uid) && request.resource.data.date == date && request.resource.data.blocks is list
+          && request.resource.data.originalTaskIds == resource.data.originalTaskIds;
+        allow delete: if false;
+      }
+      match /planVersions/{id} {
+        allow read, create: if owner(uid);
+        allow update, delete: if false;
+      }
+      match /completions/{taskId} {
+        allow read: if owner(uid);
+        allow create, update: if owner(uid) && request.resource.data.taskId == taskId
+          && request.resource.data.active is bool && request.resource.data.rewarded is bool
+          && exists(/databases/$(database)/documents/users/$(uid)/tasks/$(taskId));
+        allow delete: if false;
+      }
+      match /settings/{id} {
+        allow read: if owner(uid);
+        allow create, update: if owner(uid) && id == 'main' && request.resource.data.windows is list
+          && request.resource.data.windows.size() <= 8 && request.resource.data.notifications is bool && request.resource.data.gamification is bool;
+      }
+      match /events/{id} {
+        allow read: if owner(uid);
+        allow create: if owner(uid) && request.resource.data.keys().hasOnly(['name', 'at', 'day', 'values', 'updatedAt'])
+          && request.resource.data.name in ['task_created', 'task_edited', 'task_archived', 'plan_generated', 'plan_confirmed',
+            'task_completed', 'completion_undone', 'ai_steps_accepted', 'manual_steps_added', 'ai_result_received', 'ai_request_failed', 'recovery_offered', 'plan_adjusted']
+          && request.resource.data.values is map
+          && request.resource.data.values.keys().hasOnly(['category', 'repeating', 'duration_ms', 'recovery', 'count', 'time_to_plan_ms', 'plan_day']);
+        allow update, delete: if false;
+      }
+      match /aiUsage/{id} { allow read, write: if false; }
+      match /aiRequests/{id} { allow read, write: if false; }
+    }
+    match /{document=**} { allow read, write: if false; }
+  }
+}

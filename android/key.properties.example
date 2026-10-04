@@ -1,0 +1,4 @@
+storePassword=REPLACE_LOCALLY
+keyPassword=REPLACE_LOCALLY
+keyAlias=myhero
+storeFile=C:/path/to/myhero-upload.jks
