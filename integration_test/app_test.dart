@@ -38,6 +38,9 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Собрать план'));
     await tester.pumpAndSettle();
+    expect(find.text('Когда сегодня есть время?'), findsOneWidget);
+    await tester.tap(find.text('Продолжить к плану'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Подтвердить план'));
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(find.byType(Checkbox), 250);
@@ -52,3 +55,4 @@ void main() {
     controller.dispose();
   });
 }
+

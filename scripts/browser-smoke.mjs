@@ -21,6 +21,7 @@ try {
   await page.getByRole('button', { name: /^Подготовить доклад/ }).waitFor();
   await page.getByRole('tab', { name: 'Сегодня', exact: true }).click();
   await page.getByRole('button', { name: 'Собрать план', exact: true }).click();
+  await page.getByRole('button', { name: 'Продолжить к плану', exact: true }).click();
   await page.getByRole('button', { name: 'Подтвердить план', exact: true }).click();
   await page.getByRole('checkbox').first().click();
   await page.locator('[role="checkbox"][aria-checked="true"]').waitFor();
@@ -49,3 +50,4 @@ try {
   console.error(await page.locator('body').ariaSnapshot());
   throw error;
 } finally { await browser.close(); }
+

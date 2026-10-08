@@ -67,7 +67,24 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
   Future<void> showPlan({bool recovery = false}) async {
     final c = controller;
-    final result = c.preview(recovery: recovery);
+    List<FreeWindow>? windows;
+    if (c.todayPlan == null) {
+      c.startPlanning();
+      FocusScope.of(context).unfocus();
+      windows = await Navigator.of(context).push<List<FreeWindow>>(
+        MaterialPageRoute(
+          builder: (_) => SettingsScreen(
+            controller: c,
+            reminders: widget.reminders,
+            beforePlanning: true,
+          ),
+        ),
+      );
+      if (!mounted || windows == null) return;
+    }
+    // Use the returned windows immediately, even before the repository stream
+    // delivers the settings update.
+    final result = c.preview(recovery: recovery, windows: windows);
     if (!mounted) return;
     final accepted = await showDialog<bool>(
       context: context,
@@ -683,3 +700,4 @@ Widget emptyState(IconData icon, String title, String text) => Padding(
     ],
   ),
 );
+

@@ -139,13 +139,13 @@ class SessionController extends ChangeNotifier {
     await event('task_archived', {});
   }
 
-  PlanResult preview({bool recovery = false}) {
+  PlanResult preview({bool recovery = false, List<FreeWindow>? windows}) {
     startPlanning();
     final stopwatch = Stopwatch()..start();
     final result = const DayPlanner().generate(
       now: now,
       tasks: snapshot.tasks,
-      windows: snapshot.settings.windows,
+      windows: windows ?? snapshot.settings.windows,
       doneIds: snapshot.doneIds,
       previous: todayPlan,
       recovery: recovery,
@@ -375,3 +375,4 @@ class SessionController extends ChangeNotifier {
     super.dispose();
   }
 }
+
